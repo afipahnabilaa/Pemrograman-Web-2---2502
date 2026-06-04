@@ -4,7 +4,10 @@ namespace App\Filament\Resources\Trainings\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Repeater;
 use Filament\Schemas\Schema;
+use App\Models\Pegawai;
 
 class TrainingForm
 {
@@ -23,6 +26,27 @@ class TrainingForm
                     ->required(),
                 TextInput::make('lokasi')
                     ->required(),
+                Repeater::make('peserta')
+                    ->label('Peserta Training')
+                    ->default([])
+                    ->schema([
+                    Select::make('pegawai_id')
+                        ->label('Pegawai')
+                        ->options(
+                            Pegawai::query()
+                            ->pluck('nama', 'id')
+                            ->toArray()
+                        )
+                        ->searchable()
+                        ->required(),
+                    Select::make('status')
+                        ->options([
+                            'Terdaftar' => 'Terdaftar',
+                            'Mengikuti' => 'Mengikuti',
+                            'Selesai' => 'Selesai',
+                        ])
+                        ->required(),
+                    ])
             ]);
     }
 }
